@@ -153,3 +153,28 @@ html[data-overview-theme=dark] {
 .ov-impact[data-level=Medio] {color:var(--mid)}
 .ov-impact[data-level=Chiave] {color:var(--accent)}
 .ov-table thead th {white-space:normal;line-height:1.2;vertical-align:bottom}
+
+/* Briefing di mercato */
+.ov-hero .ov-brief h2 {font-size:clamp(29px,4vw,46px);max-width:28ch;line-height:1.12}
+.ov-hero details summary {font-size:20px;padding-block:10px}
+.ov-hero .ov-more {max-width:none;background:#101c2d;color:#f4f7ff;padding:clamp(12px,2vw,24px);border-radius:16px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.ov-more h3 {font:650 19px/1.4 var(--sans,system-ui);margin:0}
+.brief-prices,.brief-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#354559;border-radius:12px;overflow:hidden}
+.brief-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:none}
+.brief-grid section,.brief-prices div {background:#192739;padding:clamp(12px,2vw,20px)}
+.brief-grid section {border-radius:12px}
+.brief-prices strong {display:block;font-size:clamp(21px,3vw,28px);font-variant-numeric:tabular-nums}
+.ov-more .gain {color:#66e4c3}
+.ov-more .loss {color:#ff9e9e}
+.ov-more small,.brief-event b {color:#b6c7dc}
+.brief-signal {border-left:3px solid #ffd180;padding-left:15px;margin:8px 0}
+.brief-signal b {color:#ffd180;font-size:18px}
+.brief-grid ul {margin:0;padding-left:20px}
+.brief-grid h3 {margin-bottom:12px}
+.brief-grid li+li,.brief-event {margin-top:8px}
+.brief-event {display:grid;grid-template-columns:7em 1fr}
+@media(max-width:720px){
+  .brief-prices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief-grid {grid-template-columns:minmax(0,1fr)}
+  .brief-event {grid-template-columns:1fr}
+}
