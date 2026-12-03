@@ -85,10 +85,8 @@ function overviewMarkets() {
 function overviewMoves(markets) {
   return markets.filter(m => m[4]?.length > 1).map(([name,,, ,h]) => {
     const ch = 100*(h.at(-1)[1]/h.at(-2)[1]-1);
-    if (!Number.isFinite(ch)) return '';
-    return '<div>'+esc(name)+'<strong class="'+(ch>0?'gain':ch<0?'loss':'')+'">'+
-      (ch>0?'+':ch<0?'−':'')+fmt(Math.abs(ch))+'%</strong><small>'+day(h.at(-1)[0])+'</small></div>';
-  }).filter(Boolean);
+    return name+' '+(ch>=0?'+':'−')+fmt(Math.abs(ch))+'% ('+day(h.at(-1)[0])+')';
+  });
 }
 
 async function overviewAsk(payload, out, button) {
@@ -132,7 +130,6 @@ function renderOverview(page) {
       '<small>'+esc(sub)+'</small></article>';
   };
   const list = (items, empty) => items.length ? '<ol>'+items.map(i => '<li><strong>'+esc(i.title)+'</strong><small>'+esc(i.detail || i.source)+'</small></li>').join("")+'</ol>' : '<p class="ov-empty">'+empty+'</p>';
-  const briefItems = items => items.length ? "<ul>"+items.map(i=>"<li>"+esc(i.title)+"</li>").join("")+"</ul>" : "Nessuna segnalazione.";
   const moves = overviewMoves(markets);
   const nextEvents = overviewEvents(3);
   const notes = [...(ov.notifications || []).map(n => ({...n})), ...overviewEvents(10).filter(e => e.level !== "Medio" && Date.parse(e.date) - Date.now() < 48*3600e3)
@@ -143,14 +140,12 @@ function renderOverview(page) {
     '<button data-panel="Notifiche" aria-label="Apri notifiche"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20a2 2 0 0 0 4 0"/></svg> Notifiche'+(notes.length?' <b class="ov-count">'+notes.length+'</b>':'')+'</button><button data-panel="AI Assistant">AI Assistant</button><button data-panel="Watchlist">Watchlist</button></div></div>'+
     '<section class="ov-hero"><div class="ov-eyebrow">Daily Briefing · '+briefDate+' <small class="ov-tag">Generato dai dati</small></div><div class="ov-brief"><div><h2>'+esc(b?.title || "Briefing non disponibile")+'</h2><p>'+esc(b?.text || "")+'</p></div>'+(g?overviewGauge(g.score,g.delta,g.month):'')+'</div>'+
     '<div class="ov-facts"><span>Fase prevalente <b>'+esc(b?.phase || "n.d.")+'</b> <small>'+(b?b.phase_count+' paesi su '+b.areas:'')+'</small></span><span>Rischio di mercato <b>'+esc(risk?.label || "n.d.")+'</b> <small>'+(risk?risk.score+'/100 al '+day(risk.date):'')+'</small></span><span>Borse in tendenza <b>'+ov.trend_up+' su '+ov.trend_total+'</b></span></div>'+
-    '<details open><summary>Briefing di mercato</summary><div class="ov-more">'+
-    '<h3>Ultime sedute</h3><div class="brief-prices">'+(moves.join('') || 'Prezzi non disponibili.')+'</div>'+
-    '<div class="brief-signal"><b>'+ov.trend_up+' borse su '+ov.trend_total+' sopra la media a 10 mesi</b><br>'+esc(risk?.say || 'Rischio non disponibile.')+(risk?.canary_alarm?' Segnale TIP in allarme.':'')+'</div>'+
-    '<div class="brief-grid"><section><h3 class="gain">Opportunità</h3>'+briefItems(ov.opportunities)+'</section>'+
-    '<section><h3 class="loss">Rischi</h3>'+briefItems(ov.risks)+'</section>'+
-    '<section><h3>Prossimi eventi</h3>'+(nextEvents.map(e=>'<div class="brief-event"><b>'+new Date(e.date).toLocaleDateString("it-IT",{day:"numeric",month:"short",timeZone:"Europe/Rome"})+' · '+esc(e.country)+'</b><span>'+esc(e.title)+'</span></div>').join('') || 'Nessun evento ad alto impatto in calendario.')+'</section>'+
-    '<section><h3>Portafogli</h3>'+ (ov.opportunities.length?'In testa alla classifica delle classi di asset troviamo '+esc(ov.opportunities[0].title)+'. ':'')+
-    'La tendenza è positiva su '+ov.trend_up+' borse su '+ov.trend_total+'.<br><small>Informazioni a scopo illustrativo. Nessuna consulenza finanziaria.</small></section></div>'+
+    '<details><summary>Leggi il briefing completo</summary><div class="ov-more">'+
+    '<p><b>Ultime sedute.</b> '+(moves.length?esc(moves.join(' · '))+'.':'Prezzi non disponibili.')+'</p>'+
+    '<p><b>Mercati.</b> '+esc(risk?.say || "Lettura del rischio non disponibile.")+(risk?.canary_alarm?' Canarino TIP in allarme.':'')+'</p>'+
+    '<p><b>Opportunità.</b> '+esc(ov.opportunities.map(o=>o.title).join(', ') || 'nessuna')+'. <b>Rischi.</b> '+esc(ov.risks.map(r=>r.title).join('; ') || 'nessuno')+'.</p>'+
+    '<p><b>Eventi da seguire.</b> '+(nextEvents.length?esc(nextEvents.map(e=>e.title+' ('+e.country+', '+new Date(e.date).toLocaleDateString("it-IT",{day:"numeric",month:"short",timeZone:"Europe/Rome"})+')').join(', '))+'.':'Nessun evento ad alto impatto in calendario.')+'</p>'+
+    '<p><b>Portafogli.</b> La regola di tendenza è positiva su '+ov.trend_up+' borse su '+ov.trend_total+'; la classifica delle classi di asset mette in testa '+esc(ov.opportunities[0]?.title || 'n.d.')+'. Informativo, non è consulenza.</p>'+
     '<div class="ov-ai"><label>Archivio <input type="date" data-date value="'+ov.date+'" max="'+ov.date+'"></label><span data-archive role="status">Edizione dell’ultimo export.</span>'+
     '<button data-regen>Riscrivi con Gemma (locale)</button></div><pre class="ov-ai-out" data-ai-brief hidden></pre></div></details></section>'+
     '<section><div class="ov-sec"><h2>Macro Score delle economie</h2>'+auto+'<button class="ov-link" data-method>Come si calcola</button></div><div class="ov-scores">'+ov.cards.map(scoreCard).join("")+'</div></section>'+
