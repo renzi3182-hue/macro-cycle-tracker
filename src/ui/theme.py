@@ -7,14 +7,14 @@ from urllib.parse import quote
 
 TOKENS = {
     "dark": {
-        "bg": "#0F1720", "surface": "#172330", "raised": "#1E2D3D", "fg": "#EAF2F5", "muted": "#8FA6B2",
-        "line": "#25384A", "accent": "#5EEAD4", "on-accent": "#062B26",
+        "bg": "#0e1521", "surface": "#192332", "raised": "#233349", "fg": "#edf2fa", "muted": "#afbdcf",
+        "line": "#2b3748", "accent": "#aac9f7", "on-accent": "#15263e",
         "r-gold": "#7BE0A4", "r-defl": "#8AB4FF", "r-refl": "#FFC878", "r-stag": "#FF9DA7",
         "shadow": "0 8px 24px rgba(0,0,0,.35)",
     },
     "light": {
-        "bg": "#F3F8F8", "surface": "#FFFFFF", "raised": "#E6F0F1", "fg": "#0F1720", "muted": "#4F6472",
-        "line": "#D3E2E6", "accent": "#0A7F70", "on-accent": "#FFFFFF",
+        "bg": "#f5f6fa", "surface": "#FFFFFF", "raised": "#e7edf6", "fg": "#15263e", "muted": "#52647c",
+        "line": "#e2e7ef", "accent": "#385e96", "on-accent": "#FFFFFF",
         "r-gold": "#177A4D", "r-defl": "#2F6DB5", "r-refl": "#8F5A05", "r-stag": "#C0394B",
         "shadow": "0 4px 16px rgba(15,23,32,.08)",
     },
@@ -33,14 +33,14 @@ def phase_color(phase: str | None) -> str:
 
 
 _CSS = """
-.si { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--fg); }
+.si { font-family: Inter, system-ui, sans-serif; color: var(--fg); }
 .si * { box-sizing: border-box; }
 .si .mono { font-family: 'DM Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .si .muted { color: var(--muted); }
 .si .eyebrow { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--muted); }
 .si .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .si h1, .si h2, .si h3, .si p { margin: 0; padding: 0; }
-.si .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.si .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .si .card h3 { font-size: 17px; line-height: 24px; font-weight: 600; }
 .si .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .si .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
@@ -171,7 +171,7 @@ __DONUT_TIPS__
 /* calendario, eventi, COT */
 .si .ev-next { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .si .ev-next .d { width: 58px; height: 58px; border-radius: 14px; background: var(--accent); color: var(--on-accent); display: flex; flex-direction: column; align-items: center; justify-content: center; font: 500 24px/1 'DM Mono', monospace; flex: none; }
-.si .ev-next .d small { font: 600 11px 'Plus Jakarta Sans', sans-serif; margin-top: 2px; }
+.si .ev-next .d small { font: 600 11px Inter, sans-serif; margin-top: 2px; }
 .si .cal h4 { margin: 20px 0 4px; padding: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 .si .cal h4:first-child { margin-top: 0; }
 .si .cal h4 b { color: var(--accent); margin-left: 8px; }
@@ -199,7 +199,7 @@ __DONUT_TIPS__
 .si .arow.th { min-height: 28px; font-size: 12px; color: var(--muted); }
 
 /* pagina Mondo (src/ui/charts.py): onda con i paesi, quadrante dei regimi, schede paese, mappa di calore */
-.si svg text { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.si svg text { font-family: Inter, system-ui, sans-serif; }
 .si .wc, .si .rq { display: flex; flex-direction: column; gap: 12px; }
 .si .wc svg, .si .rq svg { width: 100%; height: auto; display: block; overflow: visible; }
 .si .rq svg { max-width: 460px; margin: 0 auto; }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-overview-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soft Investing · Macro Cycle Tracker</title>
-<meta name="theme-color" content="#0F1720">
+<meta name="theme-color" content="#0e1521">
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,22 +14,10 @@
 <script defer src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"
         integrity="sha384-L8F6MBCtza31dSRnyAsxhtWvL4lBh6NwQ27N+T2yd16CGe7UKTa7EVaTDmAP5Wv/" crossorigin="anonymous"></script>
 <style>
-/* Token del design system Soft Glass: stessi valori di src/ui/theme.py. I blocchi .si arrivano con il loro CSS in site.json. */
-:root {
-  --bg: #0F1720; --surface: #172330; --raised: #1E2D3D; --fg: #EAF2F5; --muted: #8FA6B2; --line: #25384A;
-  --accent: #5EEAD4; --on-accent: #062B26; --r-gold: #7BE0A4; --r-defl: #8AB4FF; --r-refl: #FFC878; --r-stag: #FF9DA7;
-  --shadow: 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #F3F8F8; --surface: #FFFFFF; --raised: #E6F0F1; --fg: #0F1720; --muted: #4F6472; --line: #D3E2E6;
-    --accent: #0A7F70; --on-accent: #FFFFFF; --r-gold: #177A4D; --r-defl: #2F6DB5; --r-refl: #8F5A05; --r-stag: #C0394B;
-    --shadow: 0 4px 16px rgba(15,23,32,.08); color-scheme: light;
-  }
-}
+:root {color-scheme:light dark}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-ui); }
 a { color: var(--accent); }
 main { max-width: 1240px; margin: 0 auto; padding: 0 16px 96px; }
 main > * + *, #page > * + *, [data-when] > * + *, .cols > div > * + * { margin-top: 16px; }
@@ -96,7 +84,7 @@ pre.copy { white-space: pre-wrap; font: 13px/1.5 "DM Mono", monospace; backgroun
 .advice p { margin-bottom: 0; }
 .advice .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .advice .metrics { margin-top: 12px; }
-.advice .metric .v { font: 600 16px/1.4 "Plus Jakarta Sans", system-ui, sans-serif; }
+.advice .metric .v { font: 600 16px/1.4 var(--font-ui); }
 .advice a { text-underline-offset: 3px; }
 
 .advice-fields { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -138,7 +126,7 @@ pre.copy { white-space: pre-wrap; font: 13px/1.5 "DM Mono", monospace; backgroun
   <div class="fresh"><span id="fresh"></span></div>
   <div id="warnings"></div>
   <nav id="sectionNav" aria-label="Viste della sezione"></nav>
-  <div id="page"><p class="loading">Carico i dati…</p></div>
+  <div id="page"><p class="loading" role="status">Carico i dati…</p></div>
 </main>
 
 <script src="/workbench.js?v=chart-axes-2"></script>
@@ -970,8 +958,7 @@ function renderAdvice(page) {
 function route() {
   const {section, view} = currentView();
   const overview = section === "panoramica" && !view;
-  if (overview) applyOverviewTheme();
-  else delete document.documentElement.dataset.overviewTheme;
+  applyOverviewTheme();
   $("#logo").nextElementSibling.textContent = (overview || view === "calendario") ? "Macro Cycle Tracker" : "Soft Investing";
   setLogo();
   renderNav(section, view);
@@ -990,7 +977,7 @@ function route() {
     if (view === "paese") page.insertAdjacentHTML("afterbegin", '<p class="note">Il regime combina la variazione della crescita annua del PIL rispetto al trimestre precedente e quella dell’inflazione degli ultimi tre mesi rispetto ai tre precedenti.</p>');
   }
   else {
-    page.innerHTML = '<p class="notice warn">Dati di mercato non disponibili. Riprova fra qualche minuto.</p>';
+    page.innerHTML = '<p class="notice warn" role="alert">Dati di mercato non disponibili. Riprova fra qualche minuto.</p>';
     return;
   }
   lab.profile = null;
@@ -1030,6 +1017,7 @@ async function load() {
   route();
 }
 dark.addEventListener("change", () => { setLogo(); if (DATA) route(); });  // i grafici leggono i colori del tema
+applyOverviewTheme();
 load();
 </script>
 </body>

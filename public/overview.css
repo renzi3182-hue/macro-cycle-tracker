@@ -1,12 +1,44 @@
-html[data-overview-theme=light] {
-  color-scheme:light; --bg:#f5f6fa; --surface:#fff; --raised:#e7edf6; --fg:#15263e;
-  --muted:#52647c; --line:#d6dfeb; --accent:#385e96; --brief:#15263e;
-  --pos:#299b76; --mid:#c6a14c; --neg:#bd6262;
+/* Base condivisa. I selettori espliciti prevalgono anche sul CSS del vecchio site.json. */
+:root {
+  --navy:#15263e; --blue:#527ab9;
+  --positive:#299b76; --neutral:#c6a14c; --negative:#bd6262;
+  --font-ui:Inter,system-ui,sans-serif;
+  --space:4px; --card-pad:calc(6 * var(--space));
+  --card-radius:12px; --control-radius:8px; --duration:180ms;
 }
 html[data-overview-theme=dark] {
-  color-scheme:dark; --bg:#0e1521; --surface:#192332; --raised:#233349; --fg:#edf2fa;
-  --muted:#afbdcf; --line:#34445a; --accent:#aac9f7; --brief:#1b2b44;
-  --pos:#3fb48d; --mid:#d4b263; --neg:#d07a7a;
+  color-scheme:dark;
+  --bg:#0e1521;
+  --surface:#192332;
+  --raised:#233349;
+  --fg:#edf2fa;
+  --muted:#afbdcf;
+  --line:#2b3748;
+  --accent:#aac9f7;
+  --on-accent:#15263e;
+  --r-gold:#7BE0A4;
+  --r-defl:#8AB4FF;
+  --r-refl:#FFC878;
+  --r-stag:#FF9DA7;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  --brief:#1b2b44; --pos:#68d5ae; --mid:#e4c574; --neg:#ffaaaa;
+}
+html[data-overview-theme=light] {
+  color-scheme:light;
+  --bg:#f5f6fa;
+  --surface:#FFFFFF;
+  --raised:#e7edf6;
+  --fg:#15263e;
+  --muted:#52647c;
+  --line:#e2e7ef;
+  --accent:#385e96;
+  --on-accent:#FFFFFF;
+  --r-gold:#177A4D;
+  --r-defl:#2F6DB5;
+  --r-refl:#8F5A05;
+  --r-stag:#C0394B;
+  --shadow:0 4px 16px rgba(15,23,32,.08);
+  --brief:var(--navy); --pos:#126748; --mid:#785712; --neg:#993838;
 }
 .overview {--sans:"Geist",Inter,system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
   display:grid;gap:clamp(22px,3vw,36px);font-family:var(--sans);font-feature-settings:"ss01","tnum"}
@@ -153,3 +185,39 @@ html[data-overview-theme=dark] {
 .ov-impact[data-level=Medio] {color:var(--mid)}
 .ov-impact[data-level=Chiave] {color:var(--accent)}
 .ov-table thead th {white-space:normal;line-height:1.2;vertical-align:bottom}
+
+/* Componenti comuni alle viste statiche e ai frammenti esportati. */
+html body {font-variant-numeric:tabular-nums}
+html body :is(main,header,dialog,.si,.gm-panel),
+html body :is(main,header,dialog,.si,.gm-panel) :where(*):not(code,pre),
+html body :is(button,input,select,textarea) {font-family:var(--font-ui)}
+html body main :is(h1,h2,h3) {font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html body main h1 {font-size:clamp(28px,4vw,44px)}
+html body main h2 {font-size:clamp(20px,2vw,26px)}
+html body main h3 {font-size:18px}
+html body :is(.ov-card,.overview article,.cn-card,.eo-card,.mm-card,.ps-card,.desk .panel,.desk .tile,.meeting,.si .card) {
+  border:1px solid var(--line);border-radius:var(--card-radius);padding:var(--card-pad)
+}
+html body :is(.cn,.eo,.ps,.overview) {gap:var(--card-pad)}
+html body :is(button,nav a,nav summary,input[type=submit]) {
+  border-radius:var(--control-radius);
+  transition:background-color var(--duration),border-color var(--duration),box-shadow var(--duration)
+}
+@media (hover:hover) {
+  body button:enabled:hover {box-shadow:inset 0 0 0 1px var(--blue)}
+}
+html body :focus-visible {outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 2px var(--surface)}
+body :is(.loading,[aria-busy=true]) {cursor:progress}
+.loading::before {content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--blue)}
+html body :is([aria-invalid=true],.notice[role=alert]) {border-color:var(--negative);color:var(--neg)}
+@media (max-width:600px) {
+  :root {--card-pad:calc(4 * var(--space))}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {--duration:0ms}
+  html body * {transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+.overview {--sans:var(--font-ui);--serif:var(--font-ui);grid-template-columns:minmax(0,1fr)}
+.ov-brief > div,.ov-tools {min-width:0;overflow-wrap:anywhere}
+.ov-count {color:var(--surface)}
+.ov-hero {--pos:#68d5ae;--mid:#e4c574;--neg:#ffaaaa;--accent:#aac9f7}
